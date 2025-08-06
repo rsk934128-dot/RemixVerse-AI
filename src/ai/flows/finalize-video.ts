@@ -66,33 +66,36 @@ const finalizeVideoFlow = ai.defineFlow(
     inputSchema: FinalizeVideoInputSchema,
     outputSchema: FinalizeVideoOutputSchema,
   },
-  async input => {
-    // In a real application, this flow would integrate with a video processing library like FFMpeg.
-    // For this prototype, we will simulate the process by returning the original video and a summary.
+  async (input) => {
+    // This is a prototype, so we'll simulate video processing.
+    // In a real app, this is where you'd use a library like FFMpeg.
+
+    let summary = '';
+
     try {
-        const {output} = await prompt(input);
-        
-        if (output) {
-          // Simulate applying changes by returning the original video data URI
-          return {
-            finalVideoDataUri: input.videoDataUri,
-            exportSummary: output.exportSummary,
-          };
-        }
-    } catch (e) {
-        // AI model may have failed. We can ignore and proceed with the fallback.
-        console.error(e);
-    }
-    
-    // Fallback if the prompt fails
-    return {
-        finalVideoDataUri: input.videoDataUri,
-        exportSummary: `Video exported with the following settings:
+      const { output } = await prompt(input);
+      if (output?.exportSummary) {
+        summary = output.exportSummary;
+      } else {
+        throw new Error('AI response was empty or malformed.');
+      }
+    } catch (error) {
+      // Log the failure for debugging without breaking the UX.
+      console.error('AI summarization failed. Using fallback.', error);
+      
+      // Provide a user-facing fallback summary.
+      summary = `AI enhancements were skipped due to an error, but your video was exported with the following settings:
 - Resolution: ${input.resolution}
 - Aspect Ratio: ${input.aspectRatio}
 - Filter: ${input.filter}
 - Pitch Shift: ${input.pitch}st
-- Speed: ${input.speed}x`
+- Speed: ${input.speed}x`;
     }
+
+    // Always return the video and a summary, ensuring the flow completes.
+    return {
+      finalVideoDataUri: input.videoDataUri, // Return original video as placeholder
+      exportSummary: summary,
+    };
   }
 );
