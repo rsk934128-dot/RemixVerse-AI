@@ -69,14 +69,19 @@ const finalizeVideoFlow = ai.defineFlow(
   async input => {
     // In a real application, this flow would integrate with a video processing library like FFMpeg.
     // For this prototype, we will simulate the process by returning the original video and a summary.
-    const {output} = await prompt(input);
-    
-    if (output) {
-      // Simulate applying changes by returning the original video data URI
-      return {
-        finalVideoDataUri: input.videoDataUri,
-        exportSummary: output.exportSummary,
-      };
+    try {
+        const {output} = await prompt(input);
+        
+        if (output) {
+          // Simulate applying changes by returning the original video data URI
+          return {
+            finalVideoDataUri: input.videoDataUri,
+            exportSummary: output.exportSummary,
+          };
+        }
+    } catch (e) {
+        // AI model may have failed. We can ignore and proceed with the fallback.
+        console.error(e);
     }
     
     // Fallback if the prompt fails
