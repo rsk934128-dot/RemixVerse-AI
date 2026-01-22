@@ -11,6 +11,33 @@ Our application offers a suite of powerful AI-driven tools:
 - **🎬 Automated Video Editor:** Automatically sync video clips to the beat of a selected audio track. The AI editor cuts and arranges scenes to create a rhythmic and engaging music video.
 - **📤 Video Exporter:** Finalize your creations with professional export settings. Customize aspect ratio, resolution, and apply visual filters before exporting your video for social media platforms like YouTube, TikTok, and Instagram.
 
+## 📸 Screenshots
+
+Here's a sneak peek of RemixVerse AI in action:
+
+**AI Music Mashup**
+*Intelligently blend multiple tracks.*
+![AI Music Mashup](https://placehold.co/800x400/f87171/ffffff?text=AI+Music+Mashup)
+
+---
+
+**AI Audio Separator**
+*Isolate vocals, music, and beats from any song.*
+![AI Audio Separator](https://placehold.co/800x400/60a5fa/ffffff?text=AI+Audio+Separator)
+
+---
+
+**Automated Video Editor**
+*Sync video clips to the beat of your music automatically.*
+![Automated Video Editor](https://placehold.co/800x400/a78bfa/ffffff?text=Automated+Video+Editor)
+
+---
+
+**Video Exporter**
+*Finalize and export your creations with professional settings.*
+![Video Exporter](https://placehold.co/800x400/4ade80/ffffff?text=Video+Exporter)
+
+
 ## 🛠️ Tech Stack
 
 This project is built with a modern tech stack:
