@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Music, Video, Scissors, FileOutput, Bot } from 'lucide-react';
+import { Music, Video, Scissors, FileOutput, Bot, Home } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -18,10 +18,11 @@ import {
 import { Button } from '../ui/button';
 
 const navItems = [
-  { href: '/', label: 'AI Music Mashup', icon: Music },
-  { href: '/separator', label: 'Audio Separator', icon: Scissors },
-  { href: '/editor', label: 'Auto Video Editor', icon: Video },
-  { href: '/exporter', label: 'Video Exporter', icon: FileOutput },
+  { href: '/', label: 'হোম', icon: Home },
+  { href: '/mashup', label: 'AI মিউজিক ম্যাশআপ', icon: Music },
+  { href: '/separator', label: 'অডিও সেপারেটর', icon: Scissors },
+  { href: '/editor', label: 'অটো ভিডিও এডিটর', icon: Video },
+  { href: '/exporter', label: 'ভিডিও এক্সপোর্টার', icon: FileOutput },
 ];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -67,7 +68,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <SidebarTrigger className="md:hidden" />
             <div className="flex-1">
                <h1 className="font-headline text-xl font-semibold">
-                {navItems.find((item) => item.href === pathname)?.label || 'Dashboard'}
+                {navItems.find((item) => item.href === pathname)?.label || 'ড্যাশবোর্ড'}
               </h1>
             </div>
           </header>
