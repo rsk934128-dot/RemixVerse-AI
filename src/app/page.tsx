@@ -1,27 +1,93 @@
+'use client';
+
+import * as React from 'react';
+import Link from 'next/link';
+import Autoplay from 'embla-carousel-autoplay';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
 import { Music, Scissors, Video } from 'lucide-react';
-import Link from 'next/link';
+
+const banners = [
+  {
+    title: 'RemixVerse AI-তে স্বাগতম',
+    description:
+      'এআই-এর শক্তি দিয়ে আপনার মিউজিক এবং ভিডিও রিমিক্স করুন। সেকেন্ডের মধ্যে ম্যাশআপ, অডিও সেপারেশন এবং ভিডিও এডিটিং করুন।',
+    buttonText: 'শুরু করুন',
+    href: '/mashup',
+  },
+  {
+    title: 'AI মিউজিক ম্যাশআপ',
+    description:
+      'একাধিক গানকে একত্রিত করে অনন্য ম্যাশআপ তৈরি করুন। AI বিট এবং মেলোডি বিশ্লেষণ করে একটি নিখুঁত মিশ্রণ তৈরি করে।',
+    buttonText: 'ম্যাশআপ তৈরি করুন',
+    href: '/mashup',
+  },
+  {
+    title: 'অটো ভিডিও এডিটর',
+    description:
+      'আপনার ভিডিও ক্লিপগুলোকে গানের বিটের সাথে অটোমেটিক সিঙ্ক করে একটি ছন্দময় ভিডিও তৈরি করুন।',
+    buttonText: 'ভিডিও এডিট করুন',
+    href: '/editor',
+  },
+  {
+    title: 'অডিও সেপারেটর',
+    description: 'যেকোনো গান থেকে ভোকাল, মিউজিক এবং বিটস আলাদা করে রিমিক্সিং এর জন্য ব্যবহার করুন।',
+    buttonText: 'অডিও আলাদা করুন',
+    href: '/separator',
+  },
+];
 
 export default function LandingPage() {
+  const plugin = React.useRef(Autoplay({ delay: 4000, stopOnInteraction: true }));
+
   return (
     <div className="flex flex-col min-h-[100vh]">
       <main className="flex-1">
-        <section className="w-full py-20 md:py-32 lg:py-40 text-center">
+        <section className="w-full py-12 md:py-20 lg:py-24">
           <div className="container px-4 md:px-6">
-            <div className="space-y-4">
-              <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline text-primary">
-                RemixVerse AI
-              </h1>
-              <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-                এআই-এর শক্তি দিয়ে আপনার মিউজিক এবং ভিডিও রিমিক্স করুন। সেকেন্ডের মধ্যে ম্যাশআপ, অডিও সেপারেশন এবং ভিডিও এডিটিং করুন।
-              </p>
-              <div className="space-x-4 pt-6">
-                <Button asChild size="lg">
-                  <Link href="/mashup">শুরু করুন</Link>
-                </Button>
-              </div>
-            </div>
+            <Carousel
+              plugins={[plugin.current]}
+              className="w-full"
+              onMouseEnter={plugin.current.stop}
+              onMouseLeave={plugin.current.reset}
+              opts={{
+                loop: true,
+              }}
+            >
+              <CarouselContent>
+                {banners.map((banner, index) => (
+                  <CarouselItem key={index}>
+                    <div className="p-1">
+                      <div className="flex flex-col aspect-video md:aspect-[3/1] lg:aspect-[4/1] items-center justify-center p-6 rounded-lg bg-card border text-center">
+                        <div className="space-y-4 max-w-3xl">
+                           <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl font-headline text-primary">
+                            {banner.title}
+                          </h1>
+                          <p className="text-muted-foreground md:text-xl">
+                            {banner.description}
+                          </p>
+                          <div className="pt-6">
+                            <Button asChild size="lg">
+                              <Link href={banner.href}>{banner.buttonText}</Link>
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious className="hidden xl:flex" />
+              <CarouselNext className="hidden xl:flex" />
+            </Carousel>
           </div>
         </section>
 
